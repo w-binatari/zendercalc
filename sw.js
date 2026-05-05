@@ -1,9 +1,9 @@
-const CACHE_NAME = 'zender-fx-v1';
+const CACHE_NAME = 'zender-fx-v2';
 const ASSETS = [
-  './zender_calculator.html',
+  './index.html',
   './manifest.json',
-  './Zender Finance Limited Logo Design-04.png',
-  './Zender Finance Limited Logo Design-01.jpg (1).jpeg',
+  './logo-banner.png',
+  './logo-icon.jpeg',
   'https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Roboto+Mono:wght@400;500;600&display=swap'
 ];
 
@@ -41,7 +41,7 @@ self.addEventListener('fetch', event => {
         return response;
       }).catch(() => {
         // Offline fallback
-        return caches.match('./zender_calculator.html');
+        return caches.match('./index.html');
       });
     })
   );
