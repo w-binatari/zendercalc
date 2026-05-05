@@ -1,5 +1,6 @@
-const CACHE_NAME = 'zender-fx-v2';
+const CACHE_NAME = 'zender-fx-v3';
 const ASSETS = [
+  '/',
   './index.html',
   './manifest.json',
   './logo-banner.png',
@@ -41,6 +42,9 @@ self.addEventListener('fetch', event => {
         return response;
       }).catch(() => {
         // Offline fallback
+        if (event.request.mode === 'navigate') {
+          return caches.match('/');
+        }
         return caches.match('./index.html');
       });
     })
